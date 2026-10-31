@@ -281,10 +281,11 @@ function draw0(){
  var pfc=function(a,b){return String(a.pf).localeCompare(String(b.pf),undefined,{numeric:true})};
  var DD=new Map();L.forEach(function(o){DD.set(o,dd(o))});
  L.sort(function(a,b){if(E||t){if(a.em!=b.em)return a.em<b.em?-1:1;return pfc(a,b)}var x=DD.get(a),y=DD.get(b);return(x==null?999:x)-(y==null?999:y)});
- var G={},K=[];L.forEach(function(o){var k=o.pl+"|"+o.em;if(!G[k]){G[k]={pl:o.pl,em:o.em,pw:o.pw,P:[]};K.push(k)}G[k].P.push(o)});
+ var mkG=function(LL){var G={},K=[];LL.forEach(function(o){var k=o.pl+"|"+o.em;if(!G[k]){G[k]={pl:o.pl,em:o.em,pw:o.pw,P:[]};K.push(k)}G[k].P.push(o)});
  K.forEach(function(k){var g=G[k];g.P.sort(pfc);g.m=999;g.P.forEach(function(o){var d=DD.get(o);if(d!=null&&d<g.m)g.m=d})});
- K.sort(function(a,b){var x=G[a],y=G[b];if(E||t)return x.em==y.em?(x.pl<y.pl?-1:1):(x.em<y.em?-1:1);return x.m-y.m});
- var acard=function(k){var g=G[k],A=G0[k]||[],late=0,fr=0,act=0,mx=0,i0=esc(A[0].id);
+ K.sort(function(a,b){var x=G[a],y=G[b];if(E||t)return x.em==y.em?(x.pl<y.pl?-1:1):(x.em<y.em?-1:1);return x.m-y.m});return{G:G,K:K}};
+ var SEC=S=="soon"?[[L.filter(function(o){return dd(o)==0}),"Vencen hoy"],[L.filter(function(o){return dd(o)!=0}),"Por vender"]]:[[L,""]];
+ var acard=function(k,G){var g=G[k],A=G0[k]||[],late=0,fr=0,act=0,mx=0,i0=esc(A[0].id);
   A.forEach(function(x){var z=grp(x);if(z=="free")fr++;else if(z=="late")late++;else{act++;mx=Math.max(mx,dd(x)||0)}});
   var cc=CUENTA.indexOf(g.pl)>=0,pk=["p-fr",(A.length-fr)+" de "+A.length];
   if(cc&&late&&!act)pk=["p-no","Todos vencidos"];else if(cc&&!late&&!act)pk=["p-fr","Disponible"];
@@ -294,14 +295,14 @@ function draw0(){
   '<div class="pls">'+g.P.map(prow).join("")+'</div>'+
   (cc&&late&&!act?'<button class="sec" data-a="relAcc" data-id="'+i0+'">🧹 Sacar a todos y liberar</button>':'')+
   (cc&&late&&act?'<div class="nt">Aún hay clientes activos · libre en ~'+mx+' días</div>':'')+'</div>'};
- var acomp=function(k){var g=G[k],A=G0[k]||[],fr=A.filter(free).length;
+ var acomp=function(k,G){var g=G[k],A=G0[k]||[],fr=A.filter(free).length;
   return '<div class="c cx" data-k="'+esc(k)+'"><div class="t" data-a="avGo" data-id="'+esc(A[0].id)+'"><img src="'+lg(g.pl)+'" alt=""><div><b>'+esc(g.em)+'</b><small>'+esc(g.pl)+'</small></div><span class="pill p-fr">'+(A.length-fr)+' de '+A.length+'</span></div><div class="gp">'+g.P.map(function(o){var id=esc(o.id),z=grp(o),d=dd(o);
    if(z=="free")return '<div class="pc fr" data-a="prof" data-id="'+id+'"><i>'+esc(o.pf)+'</i><span>Libre</span><b class="dt fr"></b></div>';
    return '<div class="pc" data-a="prof" data-id="'+id+'"><i>'+esc(o.pf)+'</i><span>'+esc(o.nm)+'</span><em>'+(d==null?"—":d+"d")+'</em><b class="dt '+(z=="late"?"no":z=="soon"?"wn":"ok")+'"></b></div>'}).join("")+'</div></div>'};
  $("av").className="avb"+(AV?" on":"");
  var fn=AV?acomp:acard,lst=$("list");
- if(_io)_io.disconnect();lst.innerHTML="";RK=K;RL=K.map(function(k){return function(){return fn(k)}});RN=0;
- if(!K.length)lst.innerHTML='<div class="em">'+(DATA.length?'Sin resultados':'Aún no hay datos.<br>Toca ＋ → ⬆️ Importar respaldo, o conecta la ☁️ Nube.')+'</div>';else moreCards()}
+ if(_io)_io.disconnect();lst.innerHTML="";RK=[];RL=[];RN=0;SEC.forEach(function(s){var r=mkG(s[0]);if(s[1]){var h=s[1]+" · "+s[0].length;RK.push(null);RL.push(function(){return '<div style="grid-column:1/-1;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--mu);padding:12px 4px 0;border-top:1px solid var(--bd)">'+h+'</div>'})}r.K.forEach(function(k){RK.push(k);RL.push((function(g){return function(){return fn(k,g)}})(r.G))})});
+ if(!RL.length)lst.innerHTML='<div class="em">'+(DATA.length?'Sin resultados':'Aún no hay datos.<br>Toca ＋ → ⬆️ Importar respaldo, o conecta la ☁️ Nube.')+'</div>';else moreCards()}
 
 /* ---------- acciones de la lista ---------- */
 ACT.menu=function(){openMenu()};ACT.cm=function(){cm()};
