@@ -13,8 +13,8 @@
 <link rel="icon" type="image/png" href="icon-192.png">
 <style>
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
---bg:#f1f5f9;--card:#fff;--tx:#0f172a;--mu:#64748b;--ac:#2563eb;--ac2:#3b82f6;--ok:#16a34a;--wn:#d97706;--no:#dc2626;--bd:#e2e8f0}
-@media (prefers-color-scheme:dark){:root{--bg:#0b1120;--card:#121b2f;--tx:#e8eefc;--mu:#8b9ac0;--bd:#1f2b47;--ac:#3b82f6;--ac2:#60a5fa;--wn:#f59e0b}}
+--bg:#eef2ff;--card:#fff;--tx:#111827;--mu:#64748b;--ac:#6d28d9;--ac2:#2563eb;--ok:#16a34a;--wn:#d97706;--no:#dc2626;--bd:#e2e8f0}
+@media (prefers-color-scheme:dark){:root{--bg:#070b1a;--card:#111a33;--tx:#eef2ff;--mu:#9aa8c7;--bd:#26345c;--ac:#7c3aed;--ac2:#2563eb;--wn:#f59e0b}}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font-family:Arial,Helvetica,sans-serif;padding-bottom:40px}
 header{padding:16px 16px 4px}h1{margin:0;font-size:21px}header p{margin:4px 0 0;color:var(--mu);font-size:13px}
 .exp{margin:8px 16px;padding:8px 12px;border-radius:12px;background:#f59e0b22;border:1px solid #f59e0b66;color:var(--wn);font-size:12px}
@@ -107,7 +107,7 @@ button:focus-visible,a:focus-visible,.k:focus-visible,.tab:focus-visible{outline
 .cp{min-height:36px}.tab{min-height:38px}
 .k{border-radius:16px}
 #q[type=search]{-webkit-appearance:none;appearance:none}
-<style>/* pro */
+/* pro */
 body{padding-top:4px}header{padding:18px 16px 6px}
 h1{display:flex;align-items:center;gap:10px;font-size:24px}h1 em{font-style:normal;color:var(--mu);font-weight:600}
 .lgm{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--ac),var(--ac2));display:grid;place-items:center;box-shadow:0 6px 14px -6px rgba(37,99,235,.7)}
@@ -130,6 +130,16 @@ header p{font-weight:500}
 #tt.act{pointer-events:auto}#tt button{margin-left:10px;border:0;background:#fff;color:#111;border-radius:8px;padding:6px 12px;font-weight:700;font-size:13px}
 #cs{cursor:pointer;white-space:nowrap}.pr:focus-visible,.k:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
 #mb{touch-action:pan-y}
+/* pulido 2026-12-29 · perfiles automáticos */
+.pri,.sec,.dng{min-height:52px}.tab{min-height:48px}.cp{min-height:44px}.avb{min-height:52px}
+#q,#em{min-height:52px}#mb input,#mb select{min-height:52px}
+.plg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:6px}
+.plt{min-height:74px;text-align:left;border:1px solid var(--bd);border-radius:16px;padding:12px 14px;background:var(--bg);color:var(--tx);cursor:pointer}
+.plt b{display:block;font-size:17px;line-height:1.2}.plt span{display:block;margin-top:4px;font-size:13px;color:var(--mu)}
+.plt.on{background:linear-gradient(135deg,#6d28d9,#2563eb);color:#fff;border-color:transparent;box-shadow:0 0 0 2px #60a5fa,0 10px 22px -10px rgba(37,99,235,.8)}
+.plt.on span{color:#dbeafe}.plt:active{transform:scale(.97)}
+.auto{margin:14px 0 2px;color:var(--ok);font-weight:800;font-size:15px}
+.sr{position:absolute!important;width:1px;height:1px;opacity:0;pointer-events:none}
 </style></head><body>
 <header><h1><span class="lgm"><svg width="16" height="16" viewBox="0 0 24 24" fill="#fff"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg></span>Panel <em>Inventario</em></h1><p><span id="sub"></span><span id="cs" data-a="sync" role="button" aria-label="Estado de la nube"></span></p></header>
 <div class="kp" id="kp"></div>
@@ -144,6 +154,8 @@ var DATA0=[],LOGO={"netflix": "data:image/webp;base64,UklGRmYGAABXRUJQVlA4IFoGAA
 var KBK="panel_bk",KUI="panel_ui",KCT="panel_contactos",KCFG="panel_cfg",KTS="panel_ts",KBASE="panel_base",KDIRTY="panel_dirty",
 CUENTA=["Amazon Prime","VIX+"],REGLA=["Amazon Prime","VIX+","Paramount+"],NOPIN=["Amazon Prime","Paramount+","Spotify","Crunchyroll"],
 KEY={"Netflix":"netflix","Disney+":"disney","HBO Max":"max","Amazon Prime":"prime","Paramount+":"paramount","VIX+":"vix","Crunchyroll":"crunchy","Spotify":"spotify"},
+PERFILES={"Disney+":7,"Netflix":5,"Amazon Prime":6,"Paramount+":6,"HBO Max":5,"VIX+":5,"Crunchyroll":1,"Spotify":1},
+ORDEN_PL=["Disney+","Netflix","Amazon Prime","Paramount+","HBO Max","VIX+","Crunchyroll","Spotify"],
 MIN_VENTA=25,BATCH=24,BACK=[3e3,8e3,2e4,45e3,9e4],AE={},E="",AV=false,CT=[],CFG={u:"",k:""},TS=0,BASE=0,DIRTY=false,MODV=0,
 MODAL=null,OPK={},UI=null,IDX=Object.create(null),SNAP={},UNDO=null,saveOK=true,NEWV=false,MO=false,PEND=null,
 _LU={},_sg,_dq,_mt,_ts,_us,_day,RL=[],RK=[],RN=0,_io=null,ACT={},INP={},CHG={};
@@ -318,7 +330,7 @@ ACT.cpy=function(el){var o=R(el.dataset.id);if(!o)return;var v=o[el.dataset.f]||
 ACT.undo=function(){if(!UNDO)return;var s=UNDO;UNDO=null;try{restoreSnap(s);toast("↩️ Cambios deshechos")}catch(e){toast("No se pudo deshacer")}};
 
 /* ---------- editar / asignar ---------- */
-function pfSel(v){v=String(v||"");var n=v.toLowerCase();if(n=="cc")v="Cc";else if(/^p[1-7]$/.test(n))v=v.toUpperCase();var L=["P1","P2","P3","P4","P5","P6","P7","Cc"],h='<select id="f_pf">';if(v&&L.indexOf(v)<0)h+='<option value="'+esc(v)+'" selected>'+esc(v)+'</option>';L.forEach(function(x){h+='<option value="'+x+'"'+(x==v?' selected':'')+'>'+(x=="Cc"?"CC · Cuenta completa":x)+'</option>'});return h+'</select>'}
+function pfSel(v){v=String(v||"");var n=v.toLowerCase();if(n=="cc")v="Cc";else if(/^p[1-7]$/.test(n))v=v.toUpperCase();var L=["01","02","03","04","05","06","07","P1","P2","P3","P4","P5","P6","P7","Cc"],h='<select id="f_pf">';if(v&&L.indexOf(v)<0)h+='<option value="'+esc(v)+'" selected>'+esc(v)+'</option>';L.forEach(function(x){h+='<option value="'+x+'"'+(x==v?' selected':'')+'>'+(x=="Cc"?"CC · Cuenta completa":x)+'</option>'});return h+'</select>'}
 function openProf(id){var o=R(id);if(!o)return gone();var n=DATA.filter(function(x){return x.em==o.em&&x.pl==o.pl}).length,i=esc(id);
  mo('<h2>'+(free(o)?"Asignar cliente":"Editar perfil")+'</h2><p>'+esc(o.pl)+' · '+esc(o.em)+'</p>'+
  '<label>📒 Buscar en contactos (nombre o número)</label><input id="f_q" data-i="ctFind" placeholder="Escribe para buscar..."><div id="f_qr"></div>'+
@@ -386,15 +398,18 @@ CHG.ctImport=function(inp){var f=inp.files[0];if(!f)return;var r=new FileReader(
 /* ---------- menú, nube, respaldos ---------- */
 function openMenu(){mo('<h2>¿Qué quieres hacer?</h2><button class="pri" data-a="openAcc">➕ Agregar cuenta</button><button class="sec" data-a="openAddP">➕ Agregar perfil a una cuenta</button><button class="sec" data-a="instalar">📲 Instalar como app</button><button class="sec" data-a="openCfg">☁️ Nube: '+(CFG.u?"conectada":"sin conectar")+'</button><button class="sec" data-a="openCT">📒 Contactos (números)</button><button class="sec" data-a="backup">⬇️ Descargar respaldo</button><label class="sec" style="display:block;text-align:center">⬆️ Importar respaldo<input type="file" accept=".json,application/json" style="display:none" data-c="restore"></label><button class="sec" data-a="openBk">🕘 Copias automáticas (deshacer)</button><button class="dng" data-a="resetAsk">↺ Borrar todo y empezar de cero</button><button class="sec" data-a="cm">Cerrar</button>')}
 function accounts(){var m={},L=[];DATA.forEach(function(o){var k=o.pl+"|"+o.em;if(!m[k]){m[k]=1;L.push({pl:o.pl,em:o.em})}});return L}
-ACT.openAcc=function(){mo('<h2>Agregar cuenta</h2><p>Se crean los perfiles libres de una vez.</p><label>Plataforma</label><select id="a_pl" data-i="accPin">'+Object.keys(KEY).map(function(p){return '<option>'+esc(p)+'</option>'}).join("")+'</select><label>Correo</label><input id="a_em" placeholder="correo@gmail.com" autocapitalize="off"><label>Contraseña</label><input id="a_pw" autocapitalize="off"><div class="row2"><div><label>¿Cuántos perfiles?</label><input id="a_n" type="number" inputmode="numeric" value="5" min="1" max="10"></div><div><label>¿Con PIN?</label><select id="a_pn"><option value="1">Sí</option><option value="0">No</option></select></div></div><button class="pri" data-a="addAcc">Crear cuenta</button><button class="sec" data-a="cm">Cancelar</button>');INP.accPin()};
-INP.accPin=function(){$("a_pn").value=NOPIN.indexOf(V("a_pl"))<0?"1":"0"};
+ACT.openAcc=function(){mo('<h2>➕ Agregar cuenta</h2><p>Elige plataforma y se crean los perfiles solos.</p><label>Plataforma</label><div class="plg">'+ORDEN_PL.map(function(p){return '<button type="button" class="plt" data-a="accPlat" data-pl="'+esc(p)+'" aria-pressed="false"><b>'+esc(p=="Amazon Prime"?"Prime":p)+'</b><span>'+PERFILES[p]+' perfil'+(PERFILES[p]==1?"":"es")+'</span></button>'}).join("")+'</div><select id="a_pl" class="sr" data-i="accPin" aria-label="Plataforma">'+ORDEN_PL.map(function(p){return '<option>'+esc(p)+'</option>'}).join("")+'</select><div class="auto" id="a_auto"></div><label>Correo</label><input id="a_em" placeholder="correo@gmail.com" autocapitalize="off"><label>Contraseña</label><input id="a_pw" autocapitalize="off"><div class="row2"><div><label>Perfiles (automático)</label><input id="a_n" type="number" inputmode="numeric" value="7" min="1" max="10"></div><div><label>¿Con PIN?</label><select id="a_pn"><option value="1">Sí</option><option value="0">No</option></select></div></div><p>Solo cambia la cantidad si esa cuenta trae menos perfiles.</p><button class="pri" data-a="addAcc">Crear cuenta</button><button class="sec" data-a="cm">Cancelar</button>');INP.accPin()};
+ACT.accPlat=function(el){$("a_pl").value=el.dataset.pl;INP.accPin();uiSave()};
+INP.accPin=function(){var pl=V("a_pl"),n=PERFILES[pl]||5;$("a_n").value=n;$("a_pn").value=NOPIN.indexOf(pl)<0?"1":"0";
+ [].forEach.call(document.querySelectorAll(".plt"),function(b){var on=b.dataset.pl==pl;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on?"true":"false")});
+ var a=$("a_auto");if(a)a.textContent="✓ "+pl+" = "+n+" perfil"+(n==1?"":"es")+" automático"+(n==1?"":"s")+" 01"+(n>1?"–"+("0"+n).slice(-2):"")};
 ACT.addAcc=function(){var pl=V("a_pl"),em=V("a_em").toLowerCase(),pw=V("a_pw"),n=Math.max(1,Math.min(10,parseInt(V("a_n"))||1)),pn=V("a_pn")=="1";
  if(!em||!pw){toast("Falta correo o contraseña");return}if(DATA.some(function(o){return o.em==em&&o.pl==pl})){toast("Esa cuenta ya existe");return}
- for(var i=1;i<=n;i++)DATA.push({id:uid(),pl:pl,st:"",nm:"",ph:"",pf:"P"+i,pin:pn?rpin(pl,em):"",em:em,pw:pw,fn:"",ct:"",d:null,s:"",u:0});
+ for(var i=1;i<=n;i++)DATA.push({id:uid(),pl:pl,st:"",nm:"",ph:"",pf:("0"+i).slice(-2),pin:pn?rpin(pl,em):"",em:em,pw:pw,fn:"",ct:"",d:null,s:"",u:0});
  save();F=pl;S="";cm();draw();toast("✅ Cuenta creada con "+n+" perfiles")};
 ACT.openAddP=function(){var L=accounts();if(!L.length){toast("Primero agrega una cuenta");return}mo('<h2>Agregar perfil</h2><p>Se agrega un perfil libre a la cuenta que elijas.</p><label>Cuenta</label><select id="p_ac">'+L.map(function(a,i){return '<option value="'+i+'">'+esc(a.pl)+' · '+esc(a.em)+'</option>'}).join("")+'</select><button class="pri" data-a="addProf">Agregar perfil</button><button class="sec" data-a="cm">Cancelar</button>')};
-ACT.addProf=function(){var a=accounts()[+V("p_ac")];if(!a)return;var g=DATA.filter(function(o){return o.em==a.em&&o.pl==a.pl}),mx=0;g.forEach(function(o){var m=/^P(\d+)$/.exec(o.pf);if(m)mx=Math.max(mx,+m[1])});
- DATA.push({id:uid(),pl:a.pl,st:"",nm:"",ph:"",pf:"P"+(mx+1),pin:usesPin(a.pl,a.em)?rpin(a.pl,a.em):"",em:a.em,pw:g[0].pw,fn:"",ct:"",d:null,s:"",u:0});save();F=a.pl;cm();draw();toast("✅ Perfil P"+(mx+1)+" agregado")};
+ACT.addProf=function(){var a=accounts()[+V("p_ac")];if(!a)return;var g=DATA.filter(function(o){return o.em==a.em&&o.pl==a.pl}),mx=0;g.forEach(function(o){var m=/^P?0*(\d+)$/i.exec(o.pf);if(m)mx=Math.max(mx,+m[1])});
+ DATA.push({id:uid(),pl:a.pl,st:"",nm:"",ph:"",pf:("0"+(mx+1)).slice(-2),pin:usesPin(a.pl,a.em)?rpin(a.pl,a.em):"",em:a.em,pw:g[0].pw,fn:"",ct:"",d:null,s:"",u:0});save();F=a.pl;cm();draw();toast("✅ Perfil "+("0"+(mx+1)).slice(-2)+" agregado")};
 ACT.openCfg=function(){mo('<h2>☁️ Conectar nube</h2><p>Pega la URL de tu Apps Script y la clave que pusiste en el código.</p><label>URL</label><input id="g_u" value="'+esc(CFG.u)+'" placeholder="https://script.google.com/macros/s/.../exec" autocapitalize="off"><label>Clave</label><input id="g_k" value="'+esc(CFG.k)+'" autocapitalize="off"><button class="pri" data-a="cfgSave">Guardar y sincronizar</button>'+(CFG.u?'<button class="sec" data-a="cfgOff">Desconectar</button>':'')+'<button class="sec" data-a="cm">Cerrar</button>')};
 ACT.cfgSave=function(){var u=V("g_u");if(u&&!/^https:\/\//i.test(u)){toast("La URL debe empezar con https://");return}if(u!=CFG.u){BASE=0;DIRTY=true;meta()}CFG.u=u;CFG.k=V("g_k");lsSet(KCFG,JSON.stringify(CFG));cm();toast("☁️ Sincronizando...");sync(true)};
 ACT.cfgOff=function(){CFG={u:"",k:""};lsDel(KCFG);setCS("");cm();toast("Nube desconectada")};

@@ -1,7 +1,7 @@
-// Service worker del Panel v6: abre al instante aunque la red esté caída o "colgada".
+// Service worker del Panel v7: abre al instante aunque la red esté caída o "colgada".
 // Estrategia: cache primero + actualización en segundo plano (stale-while-revalidate).
-// Si cambias index.html, sube el número de versión (panel-v7, v8...) para forzar la actualización.
-const V = "panel-v6";
+// Si cambias index.html, sube el número de versión (panel-v8, v9...) para forzar la actualización.
+const V = "panel-v7";
 const ARCHIVOS = ["./", "index.html", "manifest.json", "icon-192.png", "icon-512.png"];
 self.addEventListener("install", e => {
   e.waitUntil(
