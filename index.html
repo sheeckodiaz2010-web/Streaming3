@@ -342,8 +342,9 @@ function openProf(id){var o=R(id);if(!o)return gone();var n=DATA.filter(function
  '<div class="chs">'+[7,15,30,60,90].map(function(d){return '<button data-a="setFn" data-n="'+d+'">+'+d+' días</button>'}).join("")+'</div>'+
  '<label>Correo de la cuenta (cambia en los '+n+' perfiles)</label><input id="f_em" autocapitalize="off" value="'+esc(o.em)+'">'+
  '<label>Contraseña de la cuenta (cambia en los '+n+' perfiles)</label><input id="f_pw" autocapitalize="off" value="'+esc(o.pw)+'">'+
- '<button class="pri" data-a="saveProf" data-id="'+i+'">Guardar</button>'+(free(o)?'':'<button class="sec" data-a="openMove" data-id="'+i+'">🔁 Cambiar de cuenta (mover a otra)</button>')+'<button class="sec" data-a="accMsgs" data-id="'+i+'">📩 Enviar datos nuevos a toda la cuenta</button>'+
- (free(o)?'':'<button class="dng" data-a="freeProf" data-sure="1" data-id="'+i+'">🔓 Quitar cliente (dejar libre)</button>')+
+ '<button class="pri" data-a="saveProf" data-id="'+i+'">Guardar</button>'+
+ (free(o)?'':'<button class="dng" data-a="delClientAsk" data-id="'+i+'">🗑️ Eliminar cliente — se elimina nombre y número</button>')+
+ (free(o)?'':'<button class="sec" data-a="openMove" data-id="'+i+'">🔁 Cambiar de cuenta (mover a otra)</button>')+'<button class="sec" data-a="accMsgs" data-id="'+i+'">📩 Enviar datos nuevos a toda la cuenta</button>'+
  '<button class="dng" data-a="delProf" data-sure="1" data-id="'+i+'">🗑 Eliminar este perfil</button>'+
  '<button class="dng" data-a="delAcc" data-sure="1" data-id="'+i+'">🗑 Eliminar toda la cuenta ('+n+' perfiles)</button><button class="sec" data-a="cm">Cancelar</button>');MODAL={k:id}}
 ACT.prof=function(el){openProf(el.dataset.id)};
@@ -360,7 +361,11 @@ ACT.saveProf=function(el){var o=R(el.dataset.id);if(!o)return gone();
  DATA.forEach(function(x){if(x.em==oe&&x.pl==o.pl){x.em=em;x.pw=pw}});
  save();cm();draw();if((em!=oe||pw!=opw)&&DATA.some(function(x){return x.em==em&&x.pl==o.pl&&!free(x)})){accMsgs(o.id);return}if(nm&&wf){entMo(o.id);return}toast(nm?"✅ Guardado":"✅ Perfil libre")};
 function clearCl(o){o.nm="";o.ph="";o.fn="";o.ct="";o.s="";if(o.pin||usesPin(o.pl,o.em))o.pin=rpin(o.pl,o.em)}
-ACT.freeProf=function(el){var o=R(el.dataset.id);if(!o)return gone();snap();clearCl(o);save();cm();draw();toast("🔓 Perfil libre"+(o.pin?" · PIN nuevo "+o.pin:""),1)};
+var _delClientForm=null;
+ACT.delClientAsk=function(el){var o=R(el.dataset.id);if(!o)return gone();_delClientForm={};["f_nm","f_ph","f_pf","f_pin","f_ct","f_fn","f_em","f_pw"].forEach(function(k){var x=$(k);if(x)_delClientForm[k]=x.value});
+ mo('<h2>🗑️ ¿Eliminar este cliente?</h2><p>Se eliminan su nombre y su número. El perfil queda libre. No se borra la cuenta.</p><p>'+esc(o.pl)+' · '+esc(o.em)+' · '+esc(o.pf)+'</p><button class="dng arm" data-a="delClientDo" data-id="'+esc(o.id)+'">Sí, eliminar</button><button class="sec" data-a="delClientCancel" data-id="'+esc(o.id)+'">Cancelar</button>')};
+ACT.delClientCancel=function(el){var id=el.dataset.id,f=_delClientForm;_delClientForm=null;openProf(id);if(f)Object.keys(f).forEach(function(k){var x=$(k);if(x)x.value=f[k]})};
+ACT.delClientDo=function(el){var o=R(el.dataset.id);if(!o)return gone();_delClientForm=null;snap();clearCl(o);save();cm();draw();toast("🗑️ Cliente eliminado · perfil libre"+(o.pin?" · PIN nuevo "+o.pin:""),1)};
 ACT.delProf=function(el){var o=R(el.dataset.id);if(!o)return gone();snap();DATA=DATA.filter(function(x){return x!==o});save();cm();draw();toast("🗑 Perfil eliminado",1)};
 ACT.delAcc=function(el){var o=R(el.dataset.id);if(!o)return gone();snap();var em=o.em,pl=o.pl,n=DATA.length;DATA=DATA.filter(function(x){return !(x.em==em&&x.pl==pl)});save();cm();draw();toast("🗑 Cuenta eliminada ("+(n-DATA.length)+" perfiles)",1)};
 ACT.renew=function(el){var o=R(el.dataset.id);if(!o)return gone();mo('<h2>🔄 Renovar</h2><p>¿Seguro que quieres renovar a <b>'+esc(o.nm)+'</b> ('+esc(o.pl)+' · '+esc(o.pf)+')?</p><button class="pri" data-a="renewPick" data-id="'+esc(o.id)+'">Sí, renovar</button><button class="sec" data-a="cm">No, cancelar</button>')};
