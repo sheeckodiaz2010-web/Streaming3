@@ -138,6 +138,7 @@ header p{font-weight:500}
 .plt b{display:block;font-size:17px;line-height:1.2}.plt span{display:block;margin-top:4px;font-size:13px;color:var(--mu)}
 .plt.on{background:linear-gradient(135deg,#6d28d9,#2563eb);color:#fff;border-color:transparent;box-shadow:0 0 0 2px #60a5fa,0 10px 22px -10px rgba(37,99,235,.8)}
 .plt.on span{color:#dbeafe}.plt:active{transform:scale(.97)}
+.mhd{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.mhd h2{flex:1;min-width:0}.trashbtn{flex:none;width:48px;height:48px;min-height:48px;border-radius:50%;border:1px solid #fecaca;background:#fef2f2;color:var(--no);font-size:21px;display:grid;place-items:center;cursor:pointer}.trashbtn:active{transform:scale(.93)}@media(prefers-color-scheme:dark){.trashbtn{background:#450a0a;border-color:#7f1d1d}}
 .auto{margin:14px 0 2px;color:var(--ok);font-weight:800;font-size:15px}
 .sr{position:absolute!important;width:1px;height:1px;opacity:0;pointer-events:none}
 </style></head><body>
@@ -332,7 +333,7 @@ ACT.undo=function(){if(!UNDO)return;var s=UNDO;UNDO=null;try{restoreSnap(s);toas
 /* ---------- editar / asignar ---------- */
 function pfSel(v){v=String(v||"");var n=v.toLowerCase();if(n=="cc")v="Cc";else if(/^p[1-7]$/.test(n))v=v.toUpperCase();var L=["01","02","03","04","05","06","07","P1","P2","P3","P4","P5","P6","P7","Cc"],h='<select id="f_pf">';if(v&&L.indexOf(v)<0)h+='<option value="'+esc(v)+'" selected>'+esc(v)+'</option>';L.forEach(function(x){h+='<option value="'+x+'"'+(x==v?' selected':'')+'>'+(x=="Cc"?"CC · Cuenta completa":x)+'</option>'});return h+'</select>'}
 function openProf(id){var o=R(id);if(!o)return gone();var n=DATA.filter(function(x){return x.em==o.em&&x.pl==o.pl}).length,i=esc(id);
- mo('<h2>'+(free(o)?"Asignar cliente":"Editar perfil")+'</h2><p>'+esc(o.pl)+' · '+esc(o.em)+'</p>'+
+ mo('<div class="mhd"><h2>'+(free(o)?"Asignar cliente":"Editar perfil")+'</h2>'+(free(o)?'':'<button class="trashbtn" data-a="delClientAsk" data-id="'+i+'" aria-label="Eliminar cliente" title="Eliminar cliente">🗑️</button>')+'</div><p>'+esc(o.pl)+' · '+esc(o.em)+'</p>'+
  '<label>📒 Buscar en contactos (nombre o número)</label><input id="f_q" data-i="ctFind" placeholder="Escribe para buscar..."><div id="f_qr"></div>'+
  '<label>Cliente (déjalo vacío = perfil libre)</label><input id="f_nm" value="'+esc(o.nm)+'" placeholder="Nombre del cliente">'+
  '<label>Teléfono (10 dígitos o con 52)</label><input id="f_ph" inputmode="numeric" value="'+esc(o.ph)+'" placeholder="8611234567">'+
@@ -343,7 +344,6 @@ function openProf(id){var o=R(id);if(!o)return gone();var n=DATA.filter(function
  '<label>Correo de la cuenta (cambia en los '+n+' perfiles)</label><input id="f_em" autocapitalize="off" value="'+esc(o.em)+'">'+
  '<label>Contraseña de la cuenta (cambia en los '+n+' perfiles)</label><input id="f_pw" autocapitalize="off" value="'+esc(o.pw)+'">'+
  '<button class="pri" data-a="saveProf" data-id="'+i+'">Guardar</button>'+
- (free(o)?'':'<button class="dng" data-a="delClientAsk" data-id="'+i+'">🗑️ Eliminar cliente — se elimina nombre y número</button>')+
  (free(o)?'':'<button class="sec" data-a="openMove" data-id="'+i+'">🔁 Cambiar de cuenta (mover a otra)</button>')+'<button class="sec" data-a="accMsgs" data-id="'+i+'">📩 Enviar datos nuevos a toda la cuenta</button>'+
  '<button class="dng" data-a="delProf" data-sure="1" data-id="'+i+'">🗑 Eliminar este perfil</button>'+
  '<button class="dng" data-a="delAcc" data-sure="1" data-id="'+i+'">🗑 Eliminar toda la cuenta ('+n+' perfiles)</button><button class="sec" data-a="cm">Cancelar</button>');MODAL={k:id}}
@@ -363,9 +363,9 @@ ACT.saveProf=function(el){var o=R(el.dataset.id);if(!o)return gone();
 function clearCl(o){o.nm="";o.ph="";o.fn="";o.ct="";o.s="";if(o.pin||usesPin(o.pl,o.em))o.pin=rpin(o.pl,o.em)}
 var _delClientForm=null;
 ACT.delClientAsk=function(el){var o=R(el.dataset.id);if(!o)return gone();_delClientForm={};["f_nm","f_ph","f_pf","f_pin","f_ct","f_fn","f_em","f_pw"].forEach(function(k){var x=$(k);if(x)_delClientForm[k]=x.value});
- mo('<h2>🗑️ ¿Eliminar este cliente?</h2><p>Se eliminan su nombre y su número. El perfil queda libre. No se borra la cuenta.</p><p>'+esc(o.pl)+' · '+esc(o.em)+' · '+esc(o.pf)+'</p><button class="dng arm" data-a="delClientDo" data-id="'+esc(o.id)+'">Sí, eliminar</button><button class="sec" data-a="delClientCancel" data-id="'+esc(o.id)+'">Cancelar</button>')};
+ mo('<h2>🗑️ ¿Eliminar este cliente?</h2><p>Se eliminan su nombre y su número. El perfil queda libre y sigues editando para poner otro cliente. No se borra la cuenta.</p><p>'+esc(o.pl)+' · '+esc(o.em)+' · '+esc(o.pf)+'</p><button class="dng arm" data-a="delClientDo" data-id="'+esc(o.id)+'">Sí, eliminar</button><button class="sec" data-a="delClientCancel" data-id="'+esc(o.id)+'">Cancelar</button>')};
 ACT.delClientCancel=function(el){var id=el.dataset.id,f=_delClientForm;_delClientForm=null;openProf(id);if(f)Object.keys(f).forEach(function(k){var x=$(k);if(x)x.value=f[k]})};
-ACT.delClientDo=function(el){var o=R(el.dataset.id);if(!o)return gone();_delClientForm=null;snap();clearCl(o);save();cm();draw();toast("🗑️ Cliente eliminado · perfil libre"+(o.pin?" · PIN nuevo "+o.pin:""),1)};
+ACT.delClientDo=function(el){var o=R(el.dataset.id);if(!o)return gone();_delClientForm=null;snap();clearCl(o);save();draw();openProf(o.id);var x=$("f_nm");if(x)x.focus();toast("🗑️ Nombre y número eliminados · sigue editando"+(o.pin?" · PIN nuevo "+o.pin:""),1)};
 ACT.delProf=function(el){var o=R(el.dataset.id);if(!o)return gone();snap();DATA=DATA.filter(function(x){return x!==o});save();cm();draw();toast("🗑 Perfil eliminado",1)};
 ACT.delAcc=function(el){var o=R(el.dataset.id);if(!o)return gone();snap();var em=o.em,pl=o.pl,n=DATA.length;DATA=DATA.filter(function(x){return !(x.em==em&&x.pl==pl)});save();cm();draw();toast("🗑 Cuenta eliminada ("+(n-DATA.length)+" perfiles)",1)};
 ACT.renew=function(el){var o=R(el.dataset.id);if(!o)return gone();mo('<h2>🔄 Renovar</h2><p>¿Seguro que quieres renovar a <b>'+esc(o.nm)+'</b> ('+esc(o.pl)+' · '+esc(o.pf)+')?</p><button class="pri" data-a="renewPick" data-id="'+esc(o.id)+'">Sí, renovar</button><button class="sec" data-a="cm">No, cancelar</button>')};
